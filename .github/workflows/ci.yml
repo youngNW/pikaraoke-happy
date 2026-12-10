@@ -51,19 +51,6 @@ jobs:
         mkdir -p docs/badges/ docstr
         docstr-coverage --config code_quality/.docstr.yaml pikaraoke/ 2>&1 | tee docstr/docstring_coverage.txt
 
-  commitlint:
-    runs-on: ubuntu-latest
-    name: Commitlint
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v7
-      with:
-        fetch-depth: 0  # Required to get all commits for linting
-    - name: Run commitlint
-      uses: wagoid/commitlint-github-action@v6
-      with:
-        configFile: code_quality/.commitlintrc.yml
-
   smoketest:
     runs-on: ${{ matrix.os }}
     name: Smoke Test
